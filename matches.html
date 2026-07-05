@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Match</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+    background:#0d1117;
+    color:#fff;
+    font-family:Poppins,Arial,sans-serif;
+}
+
+.match-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    color:#00c853;
+    margin-bottom:8px;
+}
+
+.page-title p{
+    color:#9aa4b2;
+}
+
+.match-card{
+
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:30px;
+
+}
+
+.form-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+
+}
+
+.input-box{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.input-box label{
+
+    margin-bottom:8px;
+    font-weight:600;
+
+}
+
+.input-box select,
+.input-box input{
+
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #2f3947;
+    background:#0d1117;
+    color:#fff;
+    font-size:16px;
+    outline:none;
+
+}
+
+.input-box select:focus,
+.input-box input:focus{
+
+    border-color:#00c853;
+
+}
+
+.action-area{
+
+    margin-top:30px;
+    text-align:center;
+
+}
+
+#createMatchBtn{
+
+    background:#00c853;
+    color:#fff;
+    border:none;
+    padding:15px 40px;
+    border-radius:12px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+#createMatchBtn:hover{
+
+    background:#00e676;
+    transform:translateY(-2px);
+
+}
+
+.section-title{
+
+    margin:35px 0 20px;
+    color:#00c853;
+
+}
+
+#matchList{
+
+    display:grid;
+    gap:20px;
+
+}
+
+.match-item{
+
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:20px;
+
+}
+
+.match-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+
+}
+
+.match-header h2{
+
+    color:#00c853;
+    font-size:22px;
+
+}
+
+.match-status{
+
+    background:#1f2630;
+    padding:8px 14px;
+    border-radius:30px;
+    color:#fff;
+    font-size:14px;
+
+}
+
+.match-details{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-top:20px;
+
+}
+
+.detail-box{
+
+    background:#0d1117;
+    border:1px solid #2f3947;
+    border-radius:12px;
+    padding:15px;
+
+}
+
+.detail-box span{
+
+    display:block;
+    color:#9aa4b2;
+    font-size:13px;
+    margin-bottom:6px;
+
+}
+
+.detail-box strong{
+
+    font-size:16px;
+
+}
+
+.match-actions{
+
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+    flex-wrap:wrap;
+
+}
+
+.start-btn{
+
+    flex:1;
+    min-width:150px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#00c853;
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+
+}
+
+.delete-btn{
+
+    flex:1;
+    min-width:150px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#d32f2f;
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+
+}
+
+@media(max-width:600px){
+
+.match-header{
+
+flex-direction:column;
+align-items:flex-start;
+
+}
+
+.match-actions{
+
+flex-direction:column;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="match-container">
+
+<div class="page-title">
+
+<h1>🏏 Create Match</h1>
+
+<p>Create and manage tournament matches</p>
+
+</div>
+
+<div class="match-card">
+
+<div class="form-grid">
+
+<div class="input-box">
+
+<label>Team 1</label>
+
+<select id="team1">
+
+<option value="">Select Team</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Team 2</label>
+
+<select id="team2">
+
+<option value="">Select Team</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Total Overs</label>
+
+<input type="number"
+id="matchOvers"
+placeholder="10">
+
+</div>
+
+<div class="input-box">
+
+<label>Toss Winner</label>
+
+<select id="tossWinner">
+
+<option value="">Select Team</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Toss Decision</label>
+
+<select id="decision">
+
+<option value="Bat First">Bat First</option>
+
+<option value="Bowl First">Bowl First</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="action-area">
+
+<button id="createMatchBtn">
+
+Create Match
+
+</button>
+
+</div>
+
+</div>
+
+<h2 class="section-title">
+
+Created Matches
+
+</h2>
+
+<div id="matchList">
+
+<!-- Match Cards Here -->
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// ===========================
+// MATCH PAGE INITIALIZE
+// ===========================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (typeof loadMatchTeams === "function") {
+        loadMatchTeams();
+    }
+
+    if (typeof loadMatches === "function") {
+        loadMatches();
+    }
+
+    const createBtn = document.getElementById("createMatchBtn");
+
+    if(createBtn){
+
+        createBtn.addEventListener("click", () => {
+
+            if(typeof saveMatch === "function"){
+                saveMatch();
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="page-header">
+
+        <h1>👥 Teams</h1>
+
+        <button id="addTeamBtn">
+            + Add Team
+        </button>
+
+    </header>
+
+    <!-- Team Cards -->
+
+    <h2 style="margin-top:20px;">All Teams</h2>
+
+    <div id="teamContainer"></div>
+
+</div>
+
+<!-- =========================
+     Add Team Popup
+========================== -->
+
+<div id="teamModal" class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>Add Team</h2>
+
+            <span id="closeTeamModal">&times;</span>
+
+        </div>
+
+        <div class="modal-body">
+
+            <input
+                type="text"
+                id="teamName"
+                placeholder="Team Name">
+
+            <input
+                type="text"
+                id="captainName"
+                placeholder="Captain Name">
+
+            <input
+                type="text"
+                id="coachName"
+                placeholder="Coach Name">
+
+            <label style="margin-top:10px;display:block;">
+                Team Color
+            </label>
+
+            <input
+                type="color"
+                id="teamColor">
+
+            <button id="saveTeam">
+                Save Team
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

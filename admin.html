@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Tournament Manager</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🏏 Tournament Manager
+        </div>
+
+        <ul class="menu">
+            <li class="active">🏠 Dashboard</li>
+            <li onclick="location.href='tournament.html'">🏆 Tournament</li>
+
+<li onclick="location.href='teams.html'">👥 Teams</li>
+
+<li>👤 Players</li>
+
+<li onclick="location.href='matches.html'">📅 Matches</li>
+            <li>📊 Points Table</li>
+            <li>🥇 Statistics</li>
+            <li>⚙ Settings</li>
+            <li onclick="logout()">🚪 Logout</li>
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <div class="topbar">
+            <h1>
+                Welcome,
+                <span id="adminName"></span>
+            </h1>
+        </div>
+
+        <!-- Dashboard Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Teams</h3>
+                <h2 id="teamCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Players</h3>
+                <h2 id="playerCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Matches</h3>
+                <h2 id="matchCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Live Matches</h3>
+                <h2 id="liveCount">0</h2>
+            </div>
+
+        </div>
+
+        <!-- Create Tournament -->
+
+        <section class="create-section">
+
+            <h2>Create Tournament</h2>
+
+            <p>
+                Start a new cricket tournament.
+            </p>
+
+            <button id="createTournamentBtn">
+                + Create Tournament
+            </button>
+
+        </section>
+<h2 style="margin-top:40px;">My Tournaments</h2>
+
+<div id="tournamentList" class="tournament-grid"></div>
+        
+<!-- Tournament Popup -->
+
+        <div id="tournamentModal" class="modal">
+
+            <div class="modal-box">
+
+                <div class="modal-header">
+
+                    <h2>Create Tournament</h2>
+
+                    <span id="closeModal">&times;</span>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="text" id="tournamentName" placeholder="Tournament Name">
+
+                    <input type="text" id="groundName" placeholder="Ground Name">
+
+                    <input type="date" id="startDate">
+
+                    <input type="date" id="endDate">
+
+                    <input type="number" id="overs" placeholder="Overs (Custom)">
+
+                    <select id="ballType">
+                        <option value="">Select Ball Type</option>
+                        <option>Tennis Ball</option>
+                        <option>Leather Ball</option>
+                    </select>
+
+                    <input type="number" id="entryFee" placeholder="Entry Fee">
+
+                    <input type="number" id="prizeMoney" placeholder="Prize Money">
+
+                    <button id="saveTournament">
+                        Save Tournament
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

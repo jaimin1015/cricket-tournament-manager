@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Live Cricket Score</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+
+    margin:0;
+    padding:20px;
+    background:#0d1117;
+    color:#fff;
+    font-family:Poppins,Arial,sans-serif;
+
+}
+
+.live-container{
+
+    max-width:900px;
+    margin:auto;
+
+}
+
+.live-header{
+
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    margin-bottom:20px;
+
+}
+
+.live-header h1{
+
+    margin:0;
+    color:#00e676;
+
+}
+
+.live-badge{
+
+    display:inline-block;
+    margin-top:12px;
+    background:#e53935;
+    color:#fff;
+    padding:8px 20px;
+    border-radius:30px;
+    font-weight:bold;
+
+}
+
+.score-card{
+
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:20px;
+
+}
+
+.main-score{
+
+    text-align:center;
+
+}
+
+.main-score h2{
+
+    font-size:60px;
+    color:#00e676;
+    margin:10px 0;
+
+}
+
+.info-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:25px;
+
+}
+
+.info-box{
+
+    background:#0d1117;
+    border:1px solid #2f3947;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+
+}
+
+.info-box span{
+
+    display:block;
+    color:#9aa4b2;
+    margin-bottom:8px;
+
+}
+
+.info-box h3{
+
+    margin:0;
+    font-size:22px;
+
+}
+
+.match-status{
+
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+
+}
+
+.match-status h2{
+
+    color:#00e676;
+    margin-top:0;
+
+}
+
+.match-status p{
+
+    font-size:18px;
+    color:#ddd;
+
+}
+
+@media(max-width:600px){
+
+.main-score h2{
+
+font-size:42px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="live-container">
+
+<div class="live-header">
+
+<h1 id="matchTitle">
+
+Team A vs Team B
+
+</h1>
+
+<div class="live-badge">
+
+🔴 LIVE
+
+</div>
+
+</div>
+
+<div class="score-card">
+
+<div class="main-score">
+
+<h2>
+
+<span id="runs">0</span>/<span id="wickets">0</span>
+
+</h2>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info-box">
+
+<span>Overs</span>
+
+<h3 id="overs">0.0</h3>
+
+</div>
+
+<div class="info-box">
+
+<span>CRR</span>
+
+<h3 id="crr">0.00</h3>
+
+</div>
+
+<div class="info-box">
+
+<span>Target</span>
+
+<h3 id="target">--</h3>
+
+</div>
+
+<div class="info-box">
+
+<span>Last Ball</span>
+
+<h3 id="lastBall">-</h3>
+
+</div>
+
+<div class="info-box">
+
+<span>This Over</span>
+
+<h3 id="thisOver">-</h3>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="match-status">
+
+<h2>Match Status</h2>
+
+<p id="matchStatus">
+
+Waiting for Match...
+
+</p>
+
+</div>
+</div>
+
+<script src="live.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    if(typeof loadLiveScore==="function"){
+
+        loadLiveScore();
+
+    }
+
+    // Auto Refresh Every 2 Seconds
+    setInterval(function(){
+
+        loadLiveScore();
+
+    },2000);
+
+});
+
+</script>
+
+</body>
+</html>

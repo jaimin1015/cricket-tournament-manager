@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Live Scoring</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+    background:#0d1117;
+    color:#fff;
+    font-family:Poppins,Arial,sans-serif;
+}
+
+.score-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.score-header{
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.score-header h1{
+    margin:0;
+    color:#00c853;
+}
+
+.live{
+    margin-top:10px;
+    color:#ff5252;
+    font-weight:bold;
+}
+
+.score-board{
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.main-score{
+    text-align:center;
+}
+
+.main-score h2{
+    font-size:60px;
+    margin:10px 0;
+    color:#00e676;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:25px;
+}
+
+.info-card{
+    background:#0d1117;
+    border:1px solid #2f3947;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+}
+
+.info-card span{
+    display:block;
+    color:#9aa4b2;
+    margin-bottom:8px;
+}
+
+.info-card h3{
+    margin:0;
+    font-size:22px;
+}
+
+.scoring-panel{
+    background:#161b22;
+    border:1px solid #2f3947;
+    border-radius:15px;
+    padding:25px;
+}
+
+.scoring-panel h2{
+    margin-top:0;
+    color:#00c853;
+}
+
+.button-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.button-grid button{
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    background:#00c853;
+    color:#fff;
+    transition:.25s;
+}
+
+.button-grid button:hover{
+    transform:scale(1.05);
+}
+
+.special{
+    background:#ff9800 !important;
+}
+
+.danger{
+    background:#e53935 !important;
+}
+
+@media(max-width:600px){
+
+.button-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.main-score h2{
+font-size:42px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="score-container">
+
+<div class="score-header">
+
+<h1 id="matchTitle">
+
+Team A vs Team B
+
+</h1>
+
+<div class="live">
+
+🔴 LIVE
+
+</div>
+
+</div>
+
+<div class="score-board">
+
+<div class="main-score">
+
+<h2>
+
+<span id="runs">0</span>/<span id="wickets">0</span>
+
+</h2>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+
+<span>Overs</span>
+
+<h3 id="overs">0.0</h3>
+
+</div>
+
+<div class="info-card">
+
+<span>CRR</span>
+
+<h3 id="crr">0.00</h3>
+
+</div>
+
+<div class="info-card">
+
+<span>Target</span>
+
+<h3 id="target">--</h3>
+
+</div>
+
+<div class="info-card">
+
+<span>Last Ball</span>
+
+<h3 id="lastBall">-</h3>
+
+</div>
+
+<div class="info-card">
+
+<span>This Over</span>
+
+<h3 id="thisOver">-</h3>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="scoring-panel">
+
+<h2>Scoring Buttons</h2>
+
+<div class="button-grid">
+
+<button onclick="addRun(0)">0</button>
+
+<button onclick="addRun(1)">1</button>
+
+<button onclick="addRun(2)">2</button>
+
+<button onclick="addRun(3)">3</button>
+
+<button onclick="addRun(4)">4</button>
+
+<button onclick="addRun(6)">6</button>
+
+<button class="special" onclick="wide()">WD</button>
+
+<button class="special" onclick="noBall()">NB</button>
+
+<button class="special" onclick="bye()">B</button>
+
+<button class="special" onclick="legBye()">LB</button>
+
+<button class="danger" onclick="wicket()">W</button>
+
+<button onclick="undo()">UNDO</button>
+<button class="special" onclick="endInnings()">
+    END INNINGS
+</button>
+
+<button class="danger" onclick="finishMatch()">
+    FINISH MATCH
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="score.js"></script>
+
+</body>
+</html>
